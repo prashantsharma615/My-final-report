@@ -14,5 +14,11 @@ Edit headlines, subheadline, urgency text, CTA buttons, packages & prices, bonus
 
 > Admin edits are saved in the browser's `localStorage`, so they show only in the browser where they were made. To change the site for every visitor, update the `DEFAULTS` object in `index.html` and push.
 
+## What's on the site
+Hero with rotating headlines · problem & solution · benefits · services · first-90-days timeline · who it's for · free Instagram health check (score + recommended plan) · packages with side-by-side comparison · team · ₹6,000 bonus bundle · reviews · urgency · FAQ · contact section · floating WhatsApp button.
+
+## Moving admin changes
+Admin → Passcode & Reset → **Backup & move content**: copy the backup on one device and import it on another, or send it to your developer to make the changes permanent.
+
 ## Enquiries
 All call-to-action buttons open an enquiry form that prepares a WhatsApp message to the number set in Admin → Team & Contact.
