@@ -717,7 +717,7 @@ textarea{resize:vertical;min-height:80px}
     <div class="qr" id="payQr" role="img" aria-label="UPI payment QR code"></div>
     <p class="qr-h">Scan with Google Pay, PhonePe, Paytm or any UPI app.</p>
     <a class="btn btn-p" id="payApp">Open my UPI app</a>
-    <div class="upi"><span><small>UPI ID</small><span id="payId"></span></span><button class="btn btn-o btn-sm" id="payCopy" type="button">Copy</button></div>
+    <div class="upi"><span><small>Paying <span id="payName"></span></small><span id="payId"></span></span><button class="btn btn-o btn-sm" id="payCopy" type="button">Copy</button></div>
     <p class="pay-n">After paying, send us the payment screenshot on WhatsApp. We'll check it and confirm your seat.</p>
     <a class="btn btn-o" id="payWa" target="_blank" rel="noopener">Send payment screenshot</a>
   </div>
@@ -900,7 +900,7 @@ var DEFAULTS = {
      outcomes:["A finished digital product","Bonuses that add value","Product images & mockups","A sales landing page","Promo videos & reels","A Meta Ads test plan","A complete launch plan","Confidence to keep going"],
      note:"This course teaches practical skills and a launch process. Sales and income are not guaranteed and depend on your product, effort and market. Any ad spend on Meta Ads is optional and separate from the course fee."}
   ],
-  payment:{upi:"pallavisharma204@okhdfcbank",name:"Impact Skills Academy"},
+  payment:{upi:"pallavisharma204@okhdfcbank",name:"Pallavi Gupta"},
   reviews:[
     {name:"Client Name",role:"Salon Owner · Jammu",rating:5,sample:true,text:"Earlier I posted only when I remembered. Now my page is active every week and customers ask for bookings directly on Instagram. I finally understand what is working."},
     {name:"Client Name",role:"Fitness Coach",rating:5,sample:true,text:"They told me exactly what to shoot and edited everything properly. In the second month I started getting enquiries for personal training from people I didn't know."},
@@ -1131,7 +1131,7 @@ function openPay(i){
   var c=C.courses[i]; if(!c||!upiOk())return;
   var id=String(C.payment.upi).trim(),amt=(Number(c.price)||0);
   var link="upi://pay?pa="+id+"&pn="+encodeURIComponent(C.payment.name||"Impact Digital")+"&am="+amt.toFixed(2)+"&cu=INR&tn="+encodeURIComponent(c.title.replace(/[^\w ]/g," ").replace(/\s+/g," ").trim().slice(0,50));
-  $("#payFor").textContent=c.title;$("#payAmt").textContent=inr(amt);$("#payId").textContent=id;$("#payApp").href=link;
+  $("#payFor").textContent=c.title;$("#payAmt").textContent=inr(amt);$("#payId").textContent=id;$("#payName").textContent=C.payment.name||"Impact Digital";$("#payApp").href=link;
   var q=qrcode(0,"M");q.addData(link);q.make();$("#payQr").innerHTML=q.createSvgTag({cellSize:4,margin:16,scalable:true});
   $("#payWa").href="https://wa.me/91"+digits(C.contact.whatsapp)+"?text="+encodeURIComponent("Hi! I have paid "+inr(amt)+" by UPI for the course \""+c.title+"\". I am attaching my payment screenshot.\n\nMy name: ");
   $("#pay").classList.add("open");
