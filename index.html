@@ -247,6 +247,11 @@ section.alt{background:var(--char)}
 .cnote{margin-top:18px;font-size:13.5px;color:var(--muted)}
 @media(max-width:900px){.course{grid-template-columns:1fr}.course-l{border-right:0;border-bottom:1px solid var(--line)}.outs{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.course-l .in,.course-r,.course-b{padding:22px 18px}.outs{grid-template-columns:1fr}}
+.cvid{display:grid;grid-template-columns:300px minmax(0,520px);gap:48px;align-items:center;justify-content:center;margin-bottom:44px}
+.cvid video{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;border:1px solid var(--line);background:var(--black)}
+.cvid h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
+.cvid small{display:block;margin-top:16px;color:var(--muted);font-size:13.5px}
+@media(max-width:760px){.cvid{grid-template-columns:minmax(0,300px);gap:22px}.cvid>div{text-align:center}.cvid .btn-row{justify-content:center}}
 /* payment */
 .pay-sum{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--char2);color:var(--white);font-size:15px;line-height:1.4}
 .pay-sum b{font-family:var(--fh);font-size:24px;white-space:nowrap}
@@ -607,6 +612,9 @@ textarea{resize:vertical;min-height:80px}
 <section id="courses">
   <div class="wrap">
     <div class="sec-head center"><span class="eyebrow">Impact Skills Academy</span><h2 id="crsTitle"></h2><p id="crsIntro"></p></div>
+    <div class="cvid" id="crsVid"><video id="crsVideo" controls playsinline preload="none" poster="course-video.jpg" aria-label="Course video: from stuck to launch"></video>
+      <div><h3>Feeling stuck? Watch this first.</h3><p>Not sure what to sell, no website, worried about ads? See how the course takes you from the first idea to launch, in 18 seconds.</p>
+      <div class="btn-row"><button class="btn btn-p" data-askcourse="0">Ask next batch date</button></div><small>AI-made video. Sales and income are not guaranteed.</small></div></div>
     <div id="courseList"></div>
   </div>
 </section>
@@ -878,6 +886,7 @@ var DEFAULTS = {
     {title:"Client / Student Record Tracker",value:2000,text:"A ready-to-use tracker to maintain your clients' or students' records, follow-ups and payments — organised in one place."}
   ],
   coursesHead:{
+    video:"course-video.mp4",
     title:"Learn to launch your own digital business",
     intro:"Want to do it yourself? Join our practical one-month course and go from idea to a launched digital product, step by step."
   },
@@ -1076,6 +1085,7 @@ function render(){
   $("#bonusTotal").innerHTML='Total bonus value: <span class="hl">'+inr(bt)+'</span> — yours <span class="hl">FREE</span> with any package';
 
   $("#crsTitle").textContent=C.coursesHead.title;$("#crsIntro").textContent=C.coursesHead.intro;
+  var cv=$("#crsVideo"),vs=String(C.coursesHead.video||"").trim();$("#crsVid").style.display=vs?"":"none";if(vs&&cv.getAttribute("src")!==vs)cv.setAttribute("src",vs);
   $("#courses").style.display=C.courses.length?"":"none";
   $$('#navlinks a[href="#courses"]').forEach(function(a){a.parentNode.style.display=C.courses.length?"":"none"});
   $("#courseList").innerHTML=C.courses.map(function(c,i){
@@ -1343,7 +1353,7 @@ function renderAdmin(){
         objBlock("","Package notes",[["packageNote","Note under the packages","textarea",1],["support","Support line in offer stack","text",1]]);break;
     case "courses":
       h=objBlock("payment","UPI payment",[["upi","UPI ID","text"],["name","Payee name","text"]],"The QR code and pay button use this ID and each course's fee.")+
-        objBlock("coursesHead","Courses section",[["title","Heading","text",1],["intro","Intro line","textarea",1]])+
+        objBlock("coursesHead","Courses section",[["title","Heading","text",1],["video","Video file or link (empty to hide)","text",1],["intro","Intro line","textarea",1]])+
         listBlock("courses","courses");break;
     case "bonuses": h=listBlock("bonuses","bonuses","Bonus values add up to the “Total bonus value” automatically.");break;
     case "reviews": h=listBlock("reviews","reviews","Replace the sample reviews with real ones from your clients (with their permission), then untick “Sample review”.");break;
